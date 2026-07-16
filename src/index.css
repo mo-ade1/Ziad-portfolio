@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --color-bg: #0a0e15;
+  --color-surface: #10151f;
+  --color-surface-2: #171e2a;
+  --color-line: #232c3a;
+  --color-ink: #e7eaef;
+  --color-ink-dim: #8b93a5;
+  --color-signal: #43d9c4;
+  --color-signal-dim: #2a8f81;
+  --color-alert: #f0a868;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-signal);
+  color: var(--color-bg);
+}
+
+/* scanline texture used sparingly behind the hero */
+.scan-grid {
+  background-image:
+    linear-gradient(rgba(67, 217, 196, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 217, 196, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+@keyframes pulse-dash {
+  to { stroke-dashoffset: -40; }
+}
+.trace-path {
+  stroke-dasharray: 6 6;
+  animation: pulse-dash 2.2s linear infinite;
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.55; r: 4; }
+  50% { opacity: 1; r: 5.5; }
+}
+.node-pulse {
+  animation: node-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-path, .node-pulse { animation: none; }
+  html { scroll-behavior: auto; }
+}
